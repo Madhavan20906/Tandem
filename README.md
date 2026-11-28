@@ -148,7 +148,7 @@ Nothing breaks. Every screen in Tandem Studio works without it:
 | Service | Purpose | Config |
 |---|---|---|
 | AI Logic (hybrid inference) | On-device (Gemini Nano) + cloud (`gemini-3.5-flash-lite`) | App Check enforced |
-| App Check (reCAPTCHA v3) | Protects AI Logic cloud calls | Site key in HTML |
+| App Check (reCAPTCHA Enterprise) | Protects AI Logic cloud calls | Site key in HTML |
 | Anonymous Authentication | Per-session identity for Firestore writes | Auto sign-in |
 | Firestore | Receipt metadata, Atlas contributions | Owner-only rules with field whitelists |
 | Remote Config | Ships `tandem_policy_v1` to open apps in real time | `onConfigUpdate` listener |
@@ -214,7 +214,7 @@ Tandem is built entirely on Firebase AI Logic for all model inference. No direct
 | `packages/tandem-ai/src/index.ts` → `runInCloud` | `InferenceMode.ONLY_IN_CLOUD`, `gemini-3.5-flash-lite`, `usageMetadata` token counts |
 | `packages/tandem-ai/src/index.ts` → `runPrefer` | `InferenceMode.PREFER_ON_DEVICE` (the SDK's own availability fallback, exposed for comparison) |
 | `packages/tandem-ai/src/index.ts` → `servedBy` | Read from `response.inferenceSource` (`on_device` / `in_cloud`), never assumed |
-| `apps/web/src/services/firebase.ts` | `getAI(app, { backend: new GoogleAIBackend() })` · App Check (reCAPTCHA v3) · anonymous Auth · Firestore (metadata only) · Remote Config `tandem_policy_v1` with `onConfigUpdate` real-time swap |
+| `apps/web/src/services/firebase.ts` | `getAI(app, { backend: new GoogleAIBackend() })` · App Check (reCAPTCHA Enterprise) · anonymous Auth · Firestore (metadata only) · Remote Config `tandem_policy_v1` with `onConfigUpdate` real-time swap |
 | `firebase/firestore.rules`, `firebase/rules.test.mjs` | Owner-only receipts/runs with field whitelists; Atlas `contrib/{sha256(uid)}` create-only; emulator tests in CI |
 
 ### The Three Inference Modes in Practice

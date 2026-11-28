@@ -29,7 +29,7 @@ Firebase AI Logic hybrid inference made a hard thing easy: run Gemini Nano in Ch
 ## How we used Firebase AI Logic
 - `getGenerativeModel` with an explicit `InferenceMode` per call: `ONLY_ON_DEVICE` for the local lane and local-first rules, `ONLY_IN_CLOUD` for the cloud lane and escalations, `PREFER_ON_DEVICE` exposed for comparison. Streaming (`generateContentStream`) for time-to-first-token.
 - `response.inferenceSource` is the only source of the "served by" badge. Nothing is assumed or simulated.
-- **App Check** (reCAPTCHA v3) protects the AI calls; **anonymous Auth** scopes metadata; **Firestore** stores metadata only (rules enforce field whitelists and are tested in the emulator); **Remote Config** delivers `tandem_policy_v1`, kill switches and price constants, with a real-time listener so a published policy reaches open apps live.
+- **App Check** (reCAPTCHA Enterprise) protects the AI calls; **anonymous Auth** scopes metadata; **Firestore** stores metadata only (rules enforce field whitelists and are tested in the emulator); **Remote Config** delivers `tandem_policy_v1`, kill switches and price constants, with a real-time listener so a published policy reaches open apps live.
 
 ## Who it is for
 Developers building on Firebase AI Logic (a measured, deployable answer to "what can run locally?"), the end users of their apps (private, instant AI for routine tasks), and a concrete case: an Indian freelancer or student whose notes contain PAN and Aadhaar numbers. Tandem Guard detects Indian identifiers, even disguised with Indic digits, spacing, lookalike letters or base64, and keeps them on-device, sends a redacted version only with consent, or blocks.
