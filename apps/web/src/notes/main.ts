@@ -190,7 +190,7 @@ function paint() {
       </nav>
       <main class="n-page" id="main">
         ${!navigator.onLine ? banner('warn', 'You are offline', 'Actions the policy routes on-device still work. Cloud-routed actions will say they could not run.', 'wifioff') : ''}
-        <div class="n-meta"><span>saved in this browser</span><span class="num">${words} words</span>${ents.length ? html`<span>${icon('lock')} found on-device: ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')}</span>` : html`<span>no identifiers found</span>`}</div>
+        <div class="n-meta"><span>saved in this browser</span><span class="num">${words} words</span>${ents.length ? html`<span>${icon('lock')} found on-device: ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')}</span>` : html`<span>no identifiers found</span>`}<button class="btn btn-sm btn-ghost" id="del" style="margin-left:auto">${icon('trash')}Delete note</button></div>
         <textarea class="editor-title" id="title" rows="1" placeholder="Untitled" aria-label="Note title">${n.title}</textarea>
         <textarea class="editor-body" id="body" aria-label="Note text" rows="10" placeholder="Start writing.">${n.body}</textarea>
         <div class="n-actions" role="toolbar" aria-label="AI actions">
@@ -232,6 +232,14 @@ document.addEventListener('click', async e => {
   if (t.closest('#open-drawer')) { drawer = true; paint(); }
   if (t.closest('[data-close-drawer]')) { drawer = false; paint(); $('#open-drawer')?.focus(); }
   if (t.closest('#new')) { const n: Note = { id: `n-${Date.now()}`, title: 'Untitled', body: '', updated: Date.now() }; notes.unshift(n); current = n.id; result = null; await save(); paint(); ($('#body') as HTMLTextAreaElement).focus(); }
+  if (t.closest('#del')) {
+    const d = note();
+    // Empty notes go without asking; notes with text need a confirm so nothing is lost by a stray click.
+    if ((d.title.trim() && d.title !== 'Untitled') || d.body.trim()) { if (!confirm(`Delete "${d.title || 'Untitled'}"? This cannot be undone.`)) return; }
+    notes = notes.filter(x => x.id !== d.id);
+    if (!notes.length) notes = [{ id: `n-${Date.now()}`, title: 'Untitled', body: '', updated: Date.now() }];
+    current = notes[0].id; result = null; await save(); paint(); ($('#new') as HTMLElement)?.focus();
+  }
   if (t.closest('#c-no')) { consent = null; paint(); }
   if (t.closest('#c-yes') && consent) { const c = consent; consent = null; void run(c.action, { consent: true, question: c.question }); }
 });
