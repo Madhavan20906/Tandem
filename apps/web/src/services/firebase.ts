@@ -6,7 +6,7 @@
  * - Remote Config: tandem_policy_v1 + switches, real-time listener, schema-validated (fail closed).
  */
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
 import { getAuth, signInAnonymously, onAuthStateChanged, type Auth } from 'firebase/auth';
 import {
   getFirestore, doc, setDoc, deleteDoc, getDoc, collection, query, where, getCountFromServer, type Firestore
@@ -79,7 +79,8 @@ class FirebaseService {
         this.appCheck = initializeAppCheck(this.app, { provider: new ReCaptchaV3Provider(siteKey || 'debug-mode-placeholder'), isTokenAutoRefreshEnabled: true });
         this.appCheckMode = 'debug';
       } else if (siteKey) {
-        this.appCheck = initializeAppCheck(this.app, { provider: new ReCaptchaV3Provider(siteKey), isTokenAutoRefreshEnabled: true });
+        // App Check is registered with Fraud Defense (reCAPTCHA Enterprise) in the console, so the Enterprise exchange is required.
+        this.appCheck = initializeAppCheck(this.app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });
         this.appCheckMode = 'recaptcha-v3';
       }
     } catch { this.appCheckMode = 'none'; }
