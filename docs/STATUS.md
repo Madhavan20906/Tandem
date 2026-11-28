@@ -19,7 +19,7 @@
 
 ## Blocked on owner
 1. Video recording, YouTube upload, Devpost form.
-2. Optional: pagefile on D: did not attach at boot (Windows fell back to a temp pagefile on C:). Nano runs if only the Nano Chrome (`D:	ools\Chrome-Tandem-Nano.cmd`, profile `D:\chrome-tandem-profile`) is open. A fixed-size D: pagefile (admin) removes the limit.
+2. Optional: pagefile on D: did not attach at boot (Windows fell back to a temp pagefile on C:). Nano runs if only the Nano Chrome (`D:\tools\Chrome-Tandem-Nano.cmd`, profile `D:\chrome-tandem-profile`) is open. A fixed-size D: pagefile (admin) removes the limit.
 
 ## Risks
 - Laptop memory: Nano (4 GB) + Chrome + builds exceed commit memory; work is sequenced to avoid it.
