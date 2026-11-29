@@ -11,7 +11,7 @@ Every claim, with the evidence and where to see it. Live app: https://tandem-hyb
 | | Policy compiler with statistical evidence | Wilson bounds, majority-vote repeats, pooling, `insufficient_evidence`; monotonicity property tests; thresholds fixed before data | `packages/tandem-policy`, `docs/POLICY_RULE.md` |
 | | Held-out validation | policy compiled on calibration split only, replayed on held-out measurements vs all-cloud / all-local | `eval/policy-validation.mjs`, `eval/results/policy-validation-*.json` |
 | | Remote Config policy swap, live | `tandem_policy_v1` + kill switches, `onConfigUpdate` real-time listener, schema-validated, fail closed | `apps/web/src/services/firebase.ts`, `firebase/remoteconfig.template.json` · video 2:15 |
-| | App Check, Auth, Firestore rules tested | reCAPTCHA v3 provider; anonymous Auth; metadata-only rules with emulator tests (cross-user denied, content fields denied, Atlas write-once) | `firebase/firestore.rules`, `firebase/rules.test.mjs`, CI job `firestore-rules` |
+| | App Check, Auth, Firestore rules tested | reCAPTCHA Enterprise provider; anonymous Auth; metadata-only rules with emulator tests (cross-user denied, content fields denied, Atlas write-once) | `firebase/firestore.rules`, `firebase/rules.test.mjs`, CI job `firestore-rules` |
 | | Privacy guard tested at the dispatch boundary | test asserts no raw Aadhaar/PAN in the exact payload handed to the cloud call | `packages/tandem-router/test/router.test.ts` ("LEAK TEST") |
 | | Tamper-evident receipts | SHA-256 over key-sorted JSON, chained; verify + tamper test | `packages/tandem-router/src/index.ts`, Studio → Receipts |
 | | CI | build, typecheck, 76+ unit/property tests, Guard benchmarks, eval smoke, rules tests | `.github/workflows/ci.yml` |

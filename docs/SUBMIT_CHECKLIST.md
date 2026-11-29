@@ -10,7 +10,7 @@ Tick only with evidence. Owner-only items are marked **(owner)**.
 - [ ] Video: public on YouTube, ≤ 3:00, English captions, real footage **(owner)** — script `docs/DEMO_SCRIPT.md`
 - [x] Existing-app summary + "built during the period" + pre-existing code disclosure: README section
 - [x] No production keys, debug tokens or PII in repo: `.env.local` gitignored; history scanned (see "Security" below); all data synthetic
-- [ ] App free to judges, no sign-in, no tokens: hosted at https://tandem-hybrid.web.app **(needs reCAPTCHA v3 site key in the build for cloud features)**
+- [x] App free to judges, no sign-in, no tokens: hosted at https://tandem-hybrid.web.app (App Check via reCAPTCHA Enterprise; cloud lane verified live 29 Nov)
 
 ## Honesty
 - [x] No simulated on-device behaviour; `servedBy` from SDK (`inferenceSource`)
@@ -33,7 +33,7 @@ Tick only with evidence. Owner-only items are marked **(owner)**.
 ## Quality
 - [x] CI green on the submitted commit (build, tests, benchmarks, eval smoke, rules tests)
 - [ ] Fresh-clone test following README only
-- [x] Gallery: 9 screenshots at 1500×1000 + thumbnail in `docs/gallery/`
+- [x] Gallery: 9 screenshots at 1500×1000, 5 Devpost shots at 2250×1500 with captions (`docs/gallery/devpost/`) + thumbnail in `docs/gallery/`
 - [ ] Independent judge pass (subagent) and fixes applied
 
 ## Security

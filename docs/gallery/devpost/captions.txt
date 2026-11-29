@@ -1,0 +1,20 @@
+TANDEM — DEVPOST GALLERY CAPTIONS
+(Upload the .jpg files in this order. Thumbnail goes in the project "Thumbnail" field.)
+
+00-thumbnail.jpg  (project thumbnail)
+Tandem — measure, don't guess. Gemini Nano vs cloud, routed by evidence, private by default.
+
+01-landing.jpg
+Every hybrid app hardcodes a guess. Tandem measures it: it tests your tasks on Gemini Nano and in the cloud through Firebase AI Logic, compiles a routing policy with the evidence attached, and keeps sensitive data on the device.
+
+02-probe-race.jpg
+The probe: identical tasks race on Gemini Nano in Chrome (ONLY_ON_DEVICE) and in the cloud (ONLY_IN_CLOUD), scored live by deterministic validators. Nano streams on-device while the cloud lane, protected by App Check, finishes in about a second.
+
+03-frontier-evidence.jpg
+Every decision opens its evidence. Classify-short: Nano matches the cloud at 100%, but its p95 latency of 10.3 s breaks the 8 s budget, so the rule stays cloud-first. Thresholds were fixed before any data.
+
+04-policy-certificate.jpg
+A routing policy that can defend itself, issued as a Certificate of Calibration with a SHA-256 fingerprint. With a 30-second budget for background work, 21 of 24 cells run on-device. Ships to every user through Remote Config.
+
+05-privacy-consent.jpg
+Privacy is a routing axis. Tandem Guard finds account, UPI, name and phone identifiers on-device. When the cloud is needed, nothing leaves until you approve the exact redacted text; real values are restored only on your device.

@@ -8,7 +8,7 @@
 | Project | `airlock-ai-7dde4` (unchanged), **Spark** plan (owner) |
 | Web app | `Airlock Web` `1:658301935236:web:aebf4ab37fd3c317436cd1` |
 | AI Logic (Gemini Developer API) | **Enabled**: a real call reached `firebasevertexai.googleapis.com` |
-| App Check | **Enforced for AI Logic** (401 without a token). Provider: **reCAPTCHA v3**, site key set (public value, build-time env `VITE_RECAPTCHA_SITE_KEY`); `tandem-hybrid.web.app` allowed. Dev and measurement builds use a registered debug token (never committed) |
+| App Check | **Enforced for AI Logic** (401 without a token). Provider: **reCAPTCHA Enterprise** (Fraud Defense), site key set (public value, build-time env `VITE_RECAPTCHA_SITE_KEY`); `tandem-hybrid.web.app` allowed. Dev and measurement builds use a registered debug token (never committed) |
 | Hosting | New site **`tandem-hybrid`** → https://tandem-hybrid.web.app (added 26 Nov, additive). Default site `airlock-ai-7dde4` untouched |
 | Cloud model | `gemini-3.5-flash-lite` (current hybrid default per Firebase docs) |
 | Repository | Renamed to **github.com/Madhavan20906/Tandem** (old URL redirects) |
