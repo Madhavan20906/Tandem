@@ -26,12 +26,12 @@ Tick only with evidence. Owner-only items are marked **(owner)**.
 - [x] Existing project `airlock-ai-7dde4` unchanged; `.firebaserc` untouched
 - [x] Hosting site `tandem-hybrid` added (additive); default site untouched
 - [x] `firebase.json`, rules and RC template merged, not overwritten
-- [ ] Firestore rules deployed **(after CI rules tests are green)**
+- [x] Firestore rules deployed (29 Nov, after CI rules tests green)
 - [ ] Remote Config template published (adds parameters only) **(owner confirms in console)**
 - [x] Spark plan: no Functions or Blaze-only services
 
 ## Quality
-- [ ] CI green on the submitted commit (build, tests, benchmarks, eval smoke, rules tests)
+- [x] CI green on the submitted commit (build, tests, benchmarks, eval smoke, rules tests)
 - [ ] Fresh-clone test following README only
 - [x] Gallery: 9 screenshots at 1500×1000 + thumbnail in `docs/gallery/`
 - [ ] Independent judge pass (subagent) and fixes applied
