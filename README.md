@@ -6,17 +6,24 @@ Firebase AI Logic hybrid inference answers *"is a local model available?"* Tande
 
 Built for **#BuildHybridAI 2026** on **Firebase AI Logic hybrid inference** (Gemini Nano in Chrome + `gemini-3.5-flash-lite` in the cloud). **Platform: Web (Chrome).**
 
-[![Tandem CI](https://github.com/Madhavan20906/Tandem/actions/workflows/ci.yml/badge.svg)](https://github.com/Madhavan20906/Tandem/actions) · Apache-2.0 · **Live: [tandem-hybrid.web.app](https://tandem-hybrid.web.app)** · Notes: [tandem-hybrid.web.app/notes/](https://tandem-hybrid.web.app/notes/)
+<div align="center">
+
+[![Tandem CI](https://github.com/Madhavan20906/Tandem/actions/workflows/ci.yml/badge.svg)](https://github.com/Madhavan20906/Tandem/actions)&nbsp;&nbsp;
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)&nbsp;&nbsp;
+[![Live Demo](https://img.shields.io/badge/live-tandem--hybrid.web.app-brightgreen)](https://tandem-hybrid.web.app)&nbsp;&nbsp;
+[![Release Notes](https://img.shields.io/badge/notes-tandem--hybrid.web.app%2Fnotes%2F-lightgrey)](https://tandem-hybrid.web.app/notes/)
+
+</div>
 
 ---
 
-## What we found when we measured
+## What We Found When We Measured
 
-We ran **285 tasks** across 8 task types on a mid-range laptop (Intel i5-1334U, Iris Xe integrated GPU, 16 GB RAM).  
+We ran **285 tasks** across 8 task types on a mid-range laptop (Intel i5-1334U, Iris Xe integrated GPU, 16 GB RAM).
 Gemini Nano got almost everything right. It was just slow.
 
-| Latency budget | On-device % | Validator pass rate | What it means |
-|---|---|---|---|
+| Latency Budget | On-Device % | Validator Pass Rate | What It Means |
+|:---|:---:|:---:|:---|
 | **8 s** (interactive) | **0 %** | 97.8 % | Local model is accurate but too slow for interactive use on integrated graphics |
 | **30 s** (background) | **86 %** | 100.0 % | Same hardware, same model — background work stays on-device |
 | Cloud baseline | 0 % | 97.8 % | Reference ceiling |
@@ -31,7 +38,7 @@ The developer sets the latency budget. Tandem shows what each choice costs — b
 
 3. **108 → 2 adversarial leaks.** Tandem Guard started with 108 detected leaks out of 263 adversarial attempts to disguise Indian personal identifiers (PAN, Aadhaar, GSTIN — Indic digits, zero-width chars, Cyrillic lookalikes, base64). After fixes: **2 misses** on a 263-case corpus. We documented the gap, not just the final number.
 
-**What Tandem built on top of that:**  
+**What Tandem built on top of that:**
 A probe that races both models on your tasks → a policy compiler that turns measurements into routing rules with Wilson 95% lower bounds → a router SDK that applies the policy at runtime with Guard-enforced privacy and SHA-256-chained receipts → a live notes app built entirely on the router → Firebase Remote Config delivery so a published policy reaches every open app without a redeploy.
 
 ---
@@ -91,7 +98,7 @@ const { output, receipt } = await tandem.run({ task: 'summarize', input: note })
 ## What It Is: One Engine, Three Faces
 
 | | What | Where |
-|---|---|---|
+|:---|:---|:---|
 | **Tandem Studio** | Measures on *your* device how Gemini Nano and the cloud model each perform on a battery of real task types. Compiles the results into a routing policy with statistical evidence on every rule. Ships it through Remote Config. Five stages: Probe → Frontier → Policy → Deploy → Atlas. | `apps/web` (`/studio/`) |
 | **Tandem Router** | Drop-in SDK over Firebase AI Logic. Reads the compiled policy, applies a privacy guard, runs local-first where measurements say that is safe, validates the answer, and escalates to the cloud only when a validator fails. Every request produces a hash-chained receipt. | `packages/tandem-router` |
 | **Tandem Notes** | Private, local-first notes app (summarise, rewrite, extract tasks, translate, ask my notes) built **only** on the router. Every action shows where it ran and why, with a verifiable receipt. | `apps/web/notes` (`/notes/`) |
@@ -112,18 +119,18 @@ And a fourth axis: **privacy as a routing constraint.** Tandem Guard (`packages/
 
 ### What Works Everywhere
 
-| Feature | Any modern browser | Notes |
-|---|---|---|
-| Landing page | Yes | Static, no login required |
-| Tandem Studio (all screens) | Yes | Cloud inference only; on-device lane reports "unavailable" honestly |
-| Policy viewer, Frontier, Atlas | Yes | Reads from a labelled Reference Run from the author's laptop |
-| Guard Lab | Yes | Deterministic — runs entirely in the browser, no model needed |
-| Receipts (verify, tamper test) | Yes | SHA-256 in WebCrypto |
+| Feature | Any Modern Browser | Notes |
+|:---|:---:|:---|
+| Landing page | ✅ | Static, no login required |
+| Tandem Studio (all screens) | ✅ | Cloud inference only; on-device lane reports "unavailable" honestly |
+| Policy viewer, Frontier, Atlas | ✅ | Reads from a labelled Reference Run from the author's laptop |
+| Guard Lab | ✅ | Deterministic — runs entirely in the browser, no model needed |
+| Receipts (verify, tamper test) | ✅ | SHA-256 in WebCrypto |
 
 ### What Needs Chrome 139+ Desktop
 
 | Feature | Requirement | Why |
-|---|---|---|
+|:---|:---|:---|
 | On-device inference lane | Chrome 139+ on Windows 10/11, macOS 13+, or Linux desktop | Gemini Nano runs via the Chrome Prompt API through Firebase AI Logic |
 | Device check "run locally" proof | Same | Calls `InferenceMode.ONLY_ON_DEVICE` |
 | Tandem Notes (local route) | Same | Notes default to on-device when available; cloud when not |
@@ -146,7 +153,7 @@ Nothing breaks. Every screen in Tandem Studio works without it:
 ### Firebase Services Used (Spark Plan)
 
 | Service | Purpose | Config |
-|---|---|---|
+|:---|:---|:---|
 | AI Logic (hybrid inference) | On-device (Gemini Nano) + cloud (`gemini-3.5-flash-lite`) | App Check enforced |
 | App Check (reCAPTCHA Enterprise) | Protects AI Logic cloud calls | Site key in HTML |
 | Anonymous Authentication | Per-session identity for Firestore writes | Auto sign-in |
@@ -164,7 +171,7 @@ No Cloud Functions. No Blaze plan. Everything runs client-side on the Spark (fre
 **Held-out validation.** The policy is compiled from the calibration split only and replayed on 93 held-out tasks measured on both models (`eval/results/policy-validation-2026-11-27.json`).
 
 | | Tandem, registered policy (8 s p95 budget) | Tandem, 30 s background budget (sensitivity view) | All cloud | All on-device |
-|---|---|---|---|---|
+|:---|:---:|:---:|:---:|:---:|
 | Tasks passing validators | 97.8% | 100.0% | 97.8% | 93.5% |
 | Served on-device | 0.0% | 86.0% | 0% | 100% |
 | p50 / p95 latency | 1.3 s / 5.3 s | 8.4 s / 17.9 s | 1.3 s / 5.3 s | 10.6 s / 45.0 s |
@@ -174,8 +181,8 @@ No Cloud Functions. No Blaze plan. Everything runs client-side on the Spark (fre
 
 **Calibration probe by task type** (192 runs; `eval/results/probe-calibration-2026-11-27.json`):
 
-| Task type | On-device pass | Cloud pass | On-device p50 | Cloud p50 | Local-first lengths (8 s) |
-|---|---|---|---|---|---|
+| Task Type | On-Device Pass | Cloud Pass | On-Device p50 | Cloud p50 | Local-First Lengths (8 s) |
+|:---|:---:|:---:|:---:|:---:|:---:|
 | classify | 12/12 (100%) | 12/12 (100%) | 4.8 s | 2.2 s | 0/3 |
 | extract | 12/12 (100%) | 12/12 (100%) | 20.0 s | 956 ms | 0/3 |
 | instruction | 12/12 (100%) | 11/11 (100%) | 8.5 s | 921 ms | 0/3 |
@@ -209,7 +216,7 @@ This is what "measure, don't guess" means in practice: the tool does not prescri
 Tandem is built entirely on Firebase AI Logic for all model inference. No direct Gemini API calls, no third-party model providers.
 
 | Where | What |
-|---|---|
+|:---|:---|
 | `packages/tandem-ai/src/index.ts` → `runOnDevice` | `getGenerativeModel(ai, { mode: InferenceMode.ONLY_ON_DEVICE })` + `generateContentStream` (time to first token) |
 | `packages/tandem-ai/src/index.ts` → `runInCloud` | `InferenceMode.ONLY_IN_CLOUD`, `gemini-3.5-flash-lite`, `usageMetadata` token counts |
 | `packages/tandem-ai/src/index.ts` → `runPrefer` | `InferenceMode.PREFER_ON_DEVICE` (the SDK's own availability fallback, exposed for comparison) |
@@ -487,7 +494,7 @@ tandem/
 │   ├── AUDIT.md                # Engineering audit of the Guard (108 leaks → 2)
 │   ├── POLICY_RULE.md          # Pre-registered policy thresholds
 │   ├── JUDGE_MAP.md            # Claim → evidence map for judges
-│   └── DEMO_SCRIPT.md         # 3-minute demo walkthrough
+│   └── DEMO_SCRIPT.md          # 3-minute demo walkthrough
 └── README.md                   # This file
 ```
 
